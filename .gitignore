@@ -1,7 +1,4 @@
-__pycache__/
-*.pyc
-
 .env
 hue_traffic_ai.db
-
-.vscode/
+__pycache__/
+*.pyc
