@@ -1,0 +1,9 @@
+id,ten_bien_bao,ky_hieu,loai_bien,y_nghia
+1,Cấm rẽ trái,P.123a,Cấm,Cấm phương tiện rẽ trái
+2,Dừng lại,P.122,Cấm,Bắt buộc dừng xe
+3,Giao nhau vòng xuyến,W.208,Cảnh báo,Chú ý vòng xuyến phía trước
+4,Giới hạn tốc độ,R.420,Tốc độ,Tốc độ tối đa cho phép
+5,Đường một chiều,R.411,Hiệu lệnh,Đường chỉ đi một chiều
+6,Cấm quay đầu xe,P.124c,Cấm,Cấm quay đầu xe
+7,Đường người đi bộ,W.224,Cảnh báo,Khu vực người đi bộ
+8,Nơi giao nhau có tín hiệu đèn,W.209,Cảnh báo,Giao lộ có đèn tín hiệu
