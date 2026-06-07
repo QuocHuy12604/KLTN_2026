@@ -25,7 +25,12 @@ from services.chat_service import (
     detect_question_type,
     build_system_prompt
 )
-
+from services.advisory_service import (
+     build_advisory
+)
+from services.route_analyzer import (
+    analyze_route
+)
 from services.route_service import get_route_from_prompt
 
 from utils.csv_loader import read_all_csv
@@ -401,7 +406,6 @@ for msg in st.session_state.messages:
             <div class="chat-card-bot">
                 <div class="chat-role-bot">🤖 Chatbot AI</div>
                 {msg["content"]}
-            </div>
             ''',
             unsafe_allow_html=True
         )
@@ -434,6 +438,11 @@ if prompt:
 
     try:
         traffic_data = get_traffic_flow()
+        advisory_data = build_advisory(
+            weather_data,
+            air_data,
+            traffic_data
+)
         api_status.append(("Traffic API", "success"))
     except Exception as e:
         traffic_data = f"Lỗi giao thông: {e}"
@@ -444,6 +453,9 @@ if prompt:
     if question_type == "route":
         try:
             route_data = get_route_from_prompt(prompt)
+            route_warning = analyze_route(
+            route_data
+)
             api_status.append(("OpenRouteService API", "success"))
         except Exception as e:
             route_data = f"Lỗi OpenRouteService API: {e}"
@@ -458,53 +470,69 @@ if prompt:
     current_time = get_current_time()
 
     system_prompt = build_system_prompt(
-        current_time,
-        weather_data,
-        air_data,
-        traffic_data,
-        route_data,
-        rag_context
-    )
+    current_time,
+    weather_data,
+    air_data,
+    traffic_data,
+    route_data,
+    rag_context,
+    advisory_data
+)
 
     with st.spinner("AI đang phân tích dữ liệu..."):
+
         try:
-            response = client.chat.completions.create(
-                model="gpt-4o-mini",
-                messages=[
-                    {
-                        "role": "system",
-                        "content": system_prompt
-                    },
-                    {
-                        "role": "user",
-                        "content": prompt
-                    }
-                ]
+
+            if question_type == "route":
+
+              reply = (
+                route_data
+                + "\n\n"
+                + route_warning
+                + "\n\n"
+                + advisory_data
             )
 
-            reply = response.choices[0].message.content
+            else:
+
+                response = client.chat.completions.create(
+                    model="gpt-4o-mini",
+                    messages=[
+                        {
+                            "role": "system",
+                            "content": system_prompt
+                        },
+                        {
+                            "role": "user",
+                            "content": prompt
+                        }
+                    ]
+                )
+
+                reply = response.choices[0].message.content
 
         except Exception as e:
+
             reply = f"Lỗi OpenAI API: {e}"
 
-    history_id = save_chat_history(
-        USER_ID,
-        prompt,
-        reply,
-        question_type
-    )
-
-    for api_name, status in api_status:
-        save_api_log(
-            history_id,
-            api_name,
+        history_id = save_chat_history(
+            USER_ID,
             prompt,
-            status
+            reply,
+            question_type
         )
 
-    st.session_state.messages.append({
-        "role": "assistant",
-        "content": reply
-    })
+        for api_name, status in api_status:
+            save_api_log(
+                history_id,
+                api_name,
+                prompt,
+                status
+            )
 
-    st.rerun()
+        st.session_state.messages.append({
+            "role": "assistant",
+            "content": reply
+        })
+
+        st.rerun()

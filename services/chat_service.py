@@ -9,7 +9,10 @@ def detect_question_type(prompt):
     "đi từ",
     "đi đến",
     "đi tới",
-    "di chuyển từ"
+    "di chuyển",
+    "từ",
+    "đến",
+    "tới"
 ]
 
     if any(keyword in text for keyword in route_keywords):
@@ -35,7 +38,7 @@ def detect_question_type(prompt):
 
     if "camera" in text:
         return "camera"
-
+    
     if "ngập" in text:
         return "flood"
 
@@ -48,7 +51,8 @@ def build_system_prompt(
     air_data,
     traffic_data,
     route_data,
-    rag_context
+    rag_context,
+    advisory_data
 ):
 
     return f"""
@@ -72,11 +76,19 @@ TUYẾN ĐƯỜNG:
 DỮ LIỆU RAG:
 {rag_context}
 
+CẢNH BÁO GIAO THÔNG:
+{advisory_data}
+
 QUY TẮC:
 - Chỉ trả lời dựa trên dữ liệu được cung cấp.
 - Không tự tạo dữ liệu.
 - Không tự suy đoán.
-- Nếu phần TUYẾN ĐƯỜNG có dữ liệu thì bắt buộc sử dụng dữ liệu đó để trả lời.
+- Nếu phần TUYẾN ĐƯỜNG có dữ liệu:
+  + Bắt buộc sử dụng dữ liệu đó.
+  + Không được tự tạo tên đường.
+  + Không được tự tạo khoảng cách.
+  + Không được tự tạo thời gian.
+  + Không được suy đoán lộ trình.
 - Nếu câu hỏi là chỉ đường, đường đi, lộ trình hoặc di chuyển thì ưu tiên dữ liệu TUYẾN ĐƯỜNG.
 - Nếu câu hỏi là luật giao thông thì ưu tiên dữ liệu RAG.
 - Trả lời ngắn gọn, rõ ràng, bằng tiếng Việt.

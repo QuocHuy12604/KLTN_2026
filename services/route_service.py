@@ -1,32 +1,25 @@
-from services.location_service import (
-    extract_route_locations
-)
-
-from api.maps_api import (
-    get_route_by_address
-)
+from services.location_service import extract_route_locations
+from api.maps_api import get_route_by_address
 
 
 def get_route_from_prompt(prompt):
 
     try:
 
-        start_address, end_address = (
-            extract_route_locations(prompt)
+        start_address, end_address = extract_route_locations(
+            prompt
         )
 
-        if not start_address:
-            return ""
+        if not end_address:
+            return "Không xác định được địa điểm cần đến."
 
         route_result = get_route_by_address(
             start_address,
             end_address
         )
 
-        if (
-            "không tìm thấy"
-            in str(route_result).lower()
-        ):
+        if "không tìm thấy" in str(route_result).lower():
+
             return f"""
 Không tìm thấy địa chỉ chính xác.
 
@@ -41,6 +34,4 @@ Không tìm thấy địa chỉ chính xác.
 
     except Exception as e:
 
-        return (
-            f"Lỗi OpenRouteService API: {e}"
-        )
+        return f"Lỗi OpenRouteService API: {e}"

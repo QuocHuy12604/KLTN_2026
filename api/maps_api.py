@@ -4,7 +4,6 @@ API_KEY = "eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6IjVjMmFkMzBiMGMwY
 
 HUE_VIEWBOX = "107.45,16.60,107.75,16.30"
 
-
 def geocode_address(address):
 
     address = address.strip()
@@ -104,6 +103,7 @@ Gợi ý:
     }
 
     try:
+
         response = requests.post(
             url,
             json=body,
@@ -120,52 +120,72 @@ Gợi ý:
 
         summary = route_data["summary"]
 
-        distance_km = round(summary["distance"] / 1000, 2)
+        distance_km = round(
+            summary["distance"] / 1000,
+            2
+        )
 
-        duration_min = round(summary["duration"] / 60, 2)
+        duration_min = round(
+            summary["duration"] / 60,
+            2
+        )
 
-        steps = route_data["segments"][0].get("steps", [])
+        steps = route_data["segments"][0].get(
+            "steps",
+            []
+        )
 
         instructions = []
 
-        for index, step in enumerate(steps[:10], start=1):
+        for index, step in enumerate(
+            steps,
+            start=1
+        ):
 
-            instruction = step.get("instruction", "")
+            instruction = step.get(
+                "instruction",
+                ""
+            )
 
-            distance = round(step.get("distance", 0) / 1000, 2)
+            distance = round(
+                step.get("distance", 0) / 1000,
+                2
+            )
 
             if instruction:
+
                 instructions.append(
                     f"{index}. {instruction} ({distance} km)"
                 )
 
-        instruction_text = "\n".join(instructions)
+        instruction_text = "\n".join(
+            instructions
+        )
 
         if not instruction_text:
-            instruction_text = "Không có dữ liệu hướng dẫn chi tiết."
+
+            instruction_text = (
+                "Không có dữ liệu hướng dẫn chi tiết."
+            )
 
         return f"""
 Tuyến đường từ:
 {start_address}
 
-Địa điểm API tìm được:
-{start_result["name"]}
-
 Đến:
 {end_address}
 
-Địa điểm API tìm được:
-{end_result["name"]}
+Hướng dẫn di chuyển:
+
+{instruction_text}
 
 Khoảng cách:
 {distance_km} km
 
-Thời gian di chuyển ước tính:
+Thời gian di chuyển:
 Khoảng {duration_min} phút
-
-Hướng dẫn di chuyển:
-{instruction_text}
 """
 
     except Exception as e:
+
         return f"Lỗi route API: {e}"

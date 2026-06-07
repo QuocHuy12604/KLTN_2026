@@ -6,3 +6,33 @@ id,ten_camera,vi_tri,duong,khu_vuc,ghi_chu
 5,Công viên Cầu Phú Xuân,Cầu Phú Xuân,Trần Hưng Đạo,Khu vực cầu,Lưu lượng xe qua cầu
 6,PCLB_1 Nguyễn Sinh Cung,Nguyễn Sinh Cung,Nguyễn Sinh Cung,Khu vực ven sông,Tuyến đường lớn
 7,Ngã 4 Nguyễn Vịnh - Trần Trung Quang,Ngã 4 giao lộ,Nguyễn Vịnh - Trần Trung Quang,Khu vực giao lộ,Nút giao thông quan trọng
+8,Camera Ngã 6 Huế,Ngã 6 Huế,Hùng Vương,Trung tâm thành phố,Nút giao thông trọng điểm
+9,Camera Big C Huế,Big C Huế,Hùng Vương,Khu thương mại,Lưu lượng xe cao
+10,Camera Vincom Plaza Huế,Vincom Plaza,Hùng Vương,Khu thương mại,Theo dõi giao thông khu mua sắm
+11,Camera Bến xe Phía Nam,Bến xe Phía Nam,An Dương Vương,Giao thông liên tỉnh,Lượng xe khách lớn
+12,Camera Cầu An Cựu,Cầu An Cựu,An Dương Vương,Khu vực cầu,Điểm thường ùn tắc
+13,Camera Ngã tư Đống Đa,Ngã tư Đống Đa,Hùng Vương,Khu vực giao lộ,Theo dõi giao thông giờ cao điểm
+14,Camera Chợ Đông Ba,Chợ Đông Ba,Trần Hưng Đạo,Khu dân cư đông đúc,Lượng phương tiện lớn
+15,Camera Cầu Trường Tiền,Cầu Trường Tiền,Lê Lợi,Khu du lịch,Theo dõi lưu lượng xe
+16,Camera Đại Nội Huế,Đại Nội,23 Tháng 8,Khu di tích,Lượng khách du lịch cao
+17,Camera Ga Huế,Ga Huế,Bùi Thị Xuân,Khu giao thông công cộng,Lượng xe ra vào lớn
+18,Camera Bệnh viện Trung Ương Huế,Bệnh viện TW Huế,Lê Lợi,Khu y tế,Giao thông phức tạp
+19,Camera Đại học Khoa học Huế,Đại học Khoa học,Nguyễn Huệ,Khu giáo dục,Lưu lượng sinh viên đông
+20,Camera Đại học Sư phạm Huế,Đại học Sư phạm,Lê Lợi,Khu giáo dục,Lượng xe máy cao
+21,Camera Đại học Ngoại ngữ Huế,Đại học Ngoại ngữ,Nguyễn Trường Tộ,Khu giáo dục,Theo dõi giờ cao điểm
+22,Camera AEON Mall Huế,AEON Mall,Võ Nguyên Giáp,Khu thương mại,Lượng xe cuối tuần cao
+23,Camera Cầu Dã Viên,Cầu Dã Viên,Bùi Thị Xuân,Khu vực cầu,Theo dõi giao thông qua sông
+24,Camera Nguyễn Huệ - Hà Nội,Ngã tư Nguyễn Huệ,Hà Nội,Khu vực giao lộ,Nút giao đông xe
+25,Camera Nguyễn Trãi,Đường Nguyễn Trãi,Nguyễn Trãi,Khu dân cư,Lưu lượng trung bình
+26,Camera Tố Hữu,Tuyến Tố Hữu,Tố Hữu,Khu đô thị mới,Theo dõi phát triển đô thị
+27,Camera Võ Nguyên Giáp,Tuyến Võ Nguyên Giáp,Võ Nguyên Giáp,Cửa ngõ thành phố,Lưu lượng xe lớn
+28,Camera Phạm Văn Đồng,Đường Phạm Văn Đồng,Phạm Văn Đồng,Khu đô thị mới,Giao thông tăng nhanh
+29,Camera Thuận An,Thị trấn Thuận An,Quốc lộ 49B,Khu du lịch biển,Theo dõi khách du lịch
+30,Camera Cảng Chân Mây,Cảng Chân Mây,Quốc lộ 1A,Khu logistics,Theo dõi xe tải
+31,Camera Sân bay Phú Bài,Sân bay Phú Bài,Nguyễn Tất Thành,Giao thông cửa ngõ,Lưu lượng hành khách lớn
+32,Camera Quốc lộ 1A Phú Bài,Phú Bài,Quốc lộ 1A,Cửa ngõ phía Nam,Theo dõi giao thông liên tỉnh
+33,Camera Quốc lộ 49,Đường QL49,Quốc lộ 49,Khu vực ngoại thành,Lưu lượng xe khách
+34,Camera Chợ An Cựu,Chợ An Cựu,Hùng Vương,Khu thương mại,Giao thông đông đúc
+35,Camera Nguyễn Sinh Cung - Tố Hữu,Giao lộ Nguyễn Sinh Cung,Tố Hữu,Khu đô thị mới,Nút giao quan trọng
+36,Camera Lý Thường Kiệt,Đường Lý Thường Kiệt,Lý Thường Kiệt,Trung tâm thành phố,Lưu lượng xe cao
+37,Camera Phan Đình Phùng,Đường Phan Đình Phùng,Phan Đình Phùng,Khu dân cư đông đúc,Theo dõi giao thông
