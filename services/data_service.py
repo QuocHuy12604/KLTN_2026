@@ -1,3 +1,5 @@
+import pandas as pd
+
 from utils.csv_loader import read_all_csv
 from utils.txt_loader import read_all_txt
 
@@ -25,13 +27,16 @@ def get_flood_points():
 
     try:
 
-        csv_data = str(
-            read_all_csv()
+        df = pd.read_csv(
+            "data/diem_ngap.csv"
         )
 
-        return csv_data
+        return df.to_dict(
+            orient="records"
+        )
 
-    except:
+    except Exception:
+
         return "Không có dữ liệu điểm ngập."
 
 
@@ -39,13 +44,16 @@ def get_parking_locations():
 
     try:
 
-        csv_data = str(
-            read_all_csv()
+        df = pd.read_csv(
+            "data/bai_do_xe.csv"
         )
 
-        return csv_data
+        return df.to_dict(
+            orient="records"
+        )
 
-    except:
+    except Exception:
+
         return "Không có dữ liệu bãi đỗ xe."
 
 
@@ -53,11 +61,14 @@ def get_bus_routes():
 
     try:
 
-        csv_data = str(
-            read_all_csv()
+        df = pd.read_csv(
+            "data/tuyen_xe_buyt.csv"
         )
 
-        return csv_data
+        return df.to_dict(
+            orient="records"
+        )
 
-    except:
+    except Exception:
+
         return "Không có dữ liệu tuyến xe buýt."

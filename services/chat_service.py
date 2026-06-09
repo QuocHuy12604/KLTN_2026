@@ -1,48 +1,114 @@
+import json
+import os
+from dotenv import load_dotenv
+from openai import OpenAI
+load_dotenv()
+client = OpenAI(
+    api_key=os.getenv("OPENAI_API_KEY")
+)
+
+
 def detect_question_type(prompt):
 
-    text = prompt.lower()
+    try:
 
-    route_keywords = [
-    "chỉ đường",
-    "đường đi",
-    "lộ trình",
-    "đi từ",
-    "đi đến",
-    "đi tới",
-    "di chuyển",
-    "từ",
-    "đến",
-    "tới"
-]
+        system_prompt = """
+Bạn là bộ phân loại ý định câu hỏi.
 
-    if any(keyword in text for keyword in route_keywords):
-        return "route"
+Các nhãn hợp lệ:
 
-    if "thời tiết" in text:
-        return "weather"
+route
+weather
+air
+traffic
+traffic_law
+bus
+parking
+camera
+flood
+general
 
-    if "không khí" in text or "aqi" in text:
-        return "air"
+Chỉ trả về JSON:
 
-    if "giao thông" in text or "ùn tắc" in text:
-        return "traffic"
+{
+    "intent":"..."
+}
 
-    if "phạt" in text or "luật" in text:
-        return "traffic_law"
+Không giải thích.
+"""
 
-    if "xe buýt" in text:
-        return "bus"
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {
+                    "role": "system",
+                    "content": system_prompt
+                },
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ],
+            temperature=0
+        )
 
-    if "bãi đỗ" in text:
-        return "parking"
+        result = json.loads(
+            response.choices[0].message.content
+        )
 
-    if "camera" in text:
-        return "camera"
-    
-    if "ngập" in text:
-        return "flood"
+        return result.get(
+            "intent",
+            "general"
+        )
 
-    return "general"
+    except Exception:
+
+        text = prompt.lower()
+
+        route_keywords = [
+            "chỉ đường",
+            "đường đi",
+            "lộ trình",
+            "đi từ",
+            "đi đến",
+            "đi tới",
+            "di chuyển",
+            "từ",
+            "đến",
+            "tới"
+        ]
+
+        if any(
+            keyword in text
+            for keyword in route_keywords
+        ):
+            return "route"
+
+        if "thời tiết" in text:
+            return "weather"
+
+        if "không khí" in text or "aqi" in text:
+            return "air"
+
+        if "giao thông" in text or "ùn tắc" in text:
+            return "traffic"
+
+        if "phạt" in text or "luật" in text:
+            return "traffic_law"
+
+        if "xe buýt" in text:
+            return "bus"
+
+        if "bãi đỗ" in text:
+            return "parking"
+
+        if "camera" in text:
+            return "camera"
+
+        if "ngập" in text:
+            return "flood"
+
+        return "general"
 
 
 def build_system_prompt(

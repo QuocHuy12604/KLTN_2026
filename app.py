@@ -236,7 +236,6 @@ USER_ID = create_default_user()
 def load_csv_data():
     return read_all_csv()
 
-
 @st.cache_data
 def load_txt_data():
     return read_all_txt()
@@ -334,7 +333,7 @@ with st.sidebar:
         st.info("Chưa có nhật ký API.")
 
     st.markdown("<hr>", unsafe_allow_html=True)
-    st.caption("© 2025 Hue Traffic AI")
+    st.caption("© 2026 Hue Traffic AI")
     
     show_history = st.checkbox(
     "📚 Xem toàn bộ lịch sử chat"
@@ -417,7 +416,6 @@ if prompt:
         "role": "user",
         "content": prompt
     })
-
     question_type = detect_question_type(prompt)
 
     api_status = []
@@ -485,13 +483,51 @@ if prompt:
 
             if question_type == "route":
 
-              reply = (
-                route_data
-                + "\n\n"
-                + route_warning
-                + "\n\n"
-                + advisory_data
-            )
+                route_context = f"""
+                    Tuyến đường:
+                    {route_data}
+
+                    Thông tin cảnh báo:
+                    {route_warning}
+
+                    Điều kiện hiện tại:
+                    {advisory_data}
+                    """
+
+                response = client.chat.completions.create(
+                    model="gpt-4o-mini",
+                    messages=[
+                            {
+                                                    "role": "system",
+                                                    "content": """
+                            Bạn là chuyên gia giao thông Huế.
+
+                            Hãy phân tích tuyến đường được cung cấp.
+
+                            Không thay đổi khoảng cách.
+                            Không thay đổi thời gian.
+                            Không tự tạo tuyến đường mới.
+
+                            Chỉ đưa ra:
+                            - Các lưu ý giao thông
+                            - Điểm ùn tắc
+                            - Điểm ngập
+                            - Camera giao thông
+                            - Khuyến nghị di chuyển
+                            """
+                        },
+                        {
+                            "role": "user",
+                            "content": route_context
+                        }
+                    ]
+                )
+
+                reply = (
+                            route_data
+                            + "\n\n"
+                            + response.choices[0].message.content
+                        )
 
             else:
 
@@ -510,29 +546,27 @@ if prompt:
                 )
 
                 reply = response.choices[0].message.content
-
         except Exception as e:
-
-            reply = f"Lỗi OpenAI API: {e}"
+                reply = f"Lỗi OpenAI API: {e}"
 
         history_id = save_chat_history(
-            USER_ID,
-            prompt,
-            reply,
-            question_type
-        )
-
-        for api_name, status in api_status:
-            save_api_log(
-                history_id,
-                api_name,
+                USER_ID,
                 prompt,
-                status
+                reply,
+                question_type
             )
 
+        for api_name, status in api_status:
+                save_api_log(
+                    history_id,
+                    api_name,
+                    prompt,
+                    status
+                )
+
         st.session_state.messages.append({
-            "role": "assistant",
-            "content": reply
-        })
+                "role": "assistant",
+                "content": reply
+            })
 
         st.rerun()
